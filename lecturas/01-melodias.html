@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todas las melodías caben en un disco duro | Mates con oído</title>
+<meta name="description" content="Un abogado, un disco duro y todas las melodías posibles. Lectura de matemáticas para 4.º de ESO.">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+<main>
+<header class="texto cabecera">
+<a class="volver" href="../index.html">Volver al programa</a>
+<h1 style="margin-top:1.5rem">Todas las melodías caben en un disco duro</h1>
+<p class="ficha">Expediente musical n.º 1. Matemáticas A, 4.º de ESO. Dura 30 minutos.</p>
+</header>
+
+<section class="momento antes"><div class="texto">
+<h2>Antes de leer</h2>
+<p>Piensa en dos canciones que se parezcan mucho. ¿Dirías que una copió a la otra o que fue casualidad? Coméntalo con tu pareja.</p>
+<p style="margin:0"><strong>Palabras clave:</strong> plagio, dominio público, algoritmo, combinación.</p>
+</div></section>
+
+<section class="momento"><div class="texto">
+<h2>Lectura en voz alta</h2>
+<div class="relato">
+<p>En 1970, George Harrison acababa de dejar atrás a los Beatles y triunfaba en solitario con <em>My Sweet Lord</em>. Poco después lo llevaron a juicio: su melodía se parecía demasiado a la de una canción de 1963, <em>He's So Fine</em>. Harrison aseguró que no la había copiado a propósito. El juez le creyó y, aun así, lo condenó. Según la sentencia, la había copiado sin darse cuenta.</p>
+<p>Piénsalo un momento. Compones algo, te suena bien, lo publicas... y resulta que ya existía. ¿Cómo demuestras que no lo sabías?</p>
+<p>Medio siglo más tarde, a un abogado estadounidense llamado Damien Riehl se le ocurrió una respuesta bastante gamberra. Riehl, además de abogado, es músico y programador, y se hizo una pregunta de matemáticas: ¿cuántas melodías hay?</p>
+<p>Mucha gente contestaría que infinitas. Riehl sospechaba que no. Se puso unas reglas sencillas: ocho notas, las que van de un do al do siguiente, y melodías de doce sonidos. Sin ritmo y sin acordes, solo qué nota va detrás de cuál. Para el primer sonido hay ocho opciones. Para el segundo, otras ocho. Y así hasta doce.</p>
+<p>Con su amigo Noah Rubin, también programador, escribió un algoritmo que no componía nada: se limitaba a probar. Do-do-do-do... y al final un re. Luego un mi. Luego un fa. Igual que quien abre un candado probando todas las claves, pero a 300.000 melodías por segundo.</p>
+<p>Cuando el programa terminó, había casi 69.000 millones de melodías en un disco duro. Riehl se lo llevó a una charla TEDx, lo enseñó al público y anunció que allí dentro estaban todas. Incluidas las que nadie había compuesto todavía.</p>
+<p>Podría haber intentado hacerse rico. Hizo lo contrario: las subió a internet y las cedió al dominio público, para que cualquiera pudiera usarlas. Su argumento es que, si las melodías son limitadas, tarde o temprano dos personas honradas escribirán la misma. Eso no sería robar, sería cuestión de números.</p>
+<p>No todo el mundo lo ve igual. No está claro que un juez aceptara ese disco duro como prueba. Y hay matemáticos que recuerdan que una cantidad puede ser finita y, a la vez, tan enorme que para una persona sea como si no se acabara nunca.</p>
+<p style="margin:0">Así que la próxima vez que se te ocurra una melodía, recuerda que seguramente ya está escrita. Le falta que alguien la toque.</p>
+</div></div></section>
+
+<section class="taller" aria-labelledby="t-taller"><div class="ancho">
+<h2 id="t-taller">Busca tu melodía en el disco</h2>
+<p style="max-width:42rem;margin:.8rem 0 0">Toca el pentagrama para subir o bajar cada nota. Debajo verás qué puesto ocuparía tu melodía si el programa las probara en orden, empezando por doce does seguidos.</p>
+<div class="hoja"><svg id="pentagrama" class="penta" viewBox="0 0 720 148" role="group" aria-label="Pentagrama con doce notas que puedes cambiar"></svg></div>
+<div class="botones">
+<button class="principal" id="escuchar" type="button">Escuchar</button>
+<button id="azar" type="button">Melodía al azar</button>
+<button id="inicio" type="button">Poner todo en do</button>
+</div>
+<p class="puesto" aria-live="polite">Tu melodía es la número <strong id="puesto"></strong></p>
+</div></section>
+
+<section class="momento"><div class="texto">
+<h2>Después de leer</h2>
+<h3>¿Lo has entendido?</h3>
+<ol class="preguntas">
+<li>¿Por qué condenaron a Harrison si el juez creía que no había copiado a propósito?</li>
+<li>¿Qué reglas se puso Riehl para poder contar las melodías? ¿Qué dejó fuera?</li>
+<li>El texto compara el algoritmo con abrir un candado. Explica la comparación con tus palabras.</li>
+</ol>
+<h3>Haz los números</h3>
+<ol class="preguntas" start="4">
+<li>Empieza por algo pequeño: con solo tres notas (do, re, mi), ¿cuántas melodías distintas de cuatro sonidos puedes formar?
+<details><summary>Ver una pista</summary><p>¿Cuántas opciones tienes para el primer sonido? ¿Cambian para el segundo?</p></details></li>
+<li>Escribe como una potencia el número de melodías de Riehl. Pásala después a base 2 y a notación científica. ¿Es verdad lo de «casi 69.000 millones»?
+<details><summary>Ver una pista</summary><p>El 8 también es una potencia de 2. Recuerda qué pasa con los exponentes en la potencia de una potencia.</p></details></li>
+<li>A 300.000 melodías por segundo, ¿cuánto tardó el programa? Exprésalo en días.
+<details><summary>Ver una pista</summary><p>Halla primero los segundos. Después pásalos a horas y, por último, a días.</p></details></li>
+<li><strong>Reto.</strong> Riehl usó una escala de ocho notas. Tú, con tu instrumento, tienes trece sonidos de do a do contando los semitonos. ¿Por cuánto se multiplica el número de melodías? ¿Cuánto tardaría ahora el programa?
+<details><summary>Ver una pista</summary><p>Divide las dos potencias. Tienen el mismo exponente, así que puedes dividir solo las bases.</p></details></li>
+</ol>
+<h3>A debate</h3>
+<ol class="preguntas" start="8">
+<li>Si escucharas todas las melodías del disco, a cinco segundos cada una y sin dormir, ¿cuántos años necesitarías? Con ese dato, decide quién tiene razón: ¿las melodías se pueden acabar o no?</li>
+<li>Escribe una melodía de doce sonidos con las ocho notas de Riehl y tócala o cántala. ¿La has elegido al azar? ¿Crees que todas las melodías del disco tienen las mismas posibilidades de que alguien las componga?</li>
+</ol>
+</div></section>
+<div class="texto fuentes"><p style="margin:0">Para saber más: <a href="https://www.publico.es/culturas/algoritmo-acabo-musica-pop.html">El algoritmo que acabó con la música pop</a>, en Público.</p></div>
+</main>
+<footer><div class="texto"><a href="../index.html">Mates con oído</a></div></footer>
+<script src="../js/musica.js"></script>
+<script src="../js/melodias.js"></script>
+</body>
+</html>

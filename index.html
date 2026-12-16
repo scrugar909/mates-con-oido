@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mates con oído. Expedientes musicales</title>
+<meta name="description" content="Catorce lecturas breves para descubrir las matemáticas que hay dentro de la música. 4.º de ESO.">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+<header class="ancho portada">
+<h1>Mates con oído</h1>
+<p class="entrada">Catorce historias reales de músicos, juicios, leyendas y máquinas. En todas hay un misterio que se resuelve con matemáticas.</p>
+<svg id="indice" class="penta" viewBox="0 0 720 124" role="img" aria-label="Pentagrama con catorce notas, una por lectura. La primera, en verde, ya se puede leer."></svg>
+<p>Cada nota es una lectura. Toca la verde para abrir la primera. Las demás, de momento, solo suenan.</p>
+</header>
+<div class="ancho programa">
+<section class="bloque"><h2>Números y cuentas</h2><ol>
+<li class="lista"><span class="num">1</span><a href="lecturas/01-melodias.html">Todas las melodías caben en un disco duro</a><span class="tema">Potencias</span></li>
+<li><span class="num">2</span><span>Pitágoras y los martillos: una leyenda falsa</span><span class="tema">Fracciones</span></li>
+<li><span class="num">3</span><span>Tu piano está desafinado a propósito</span><span class="tema">Radicales</span></li>
+<li><span class="num">4</span><span>¿Cuánto gana un músico por reproducción?</span><span class="tema">Porcentajes</span></li>
+<li><span class="num">5</span><span>El concierto que dura 639 años</span><span class="tema">Ecuaciones</span></li>
+</ol></section>
+<section class="bloque"><h2>Funciones y formas</h2><ol>
+<li><span class="num">6</span><span>El acorde misterioso de los Beatles</span><span class="tema">Gráficas</span></li>
+<li><span class="num">7</span><span>Decibelios: ¿a qué volumen te quedas sordo?</span><span class="tema">Exponenciales</span></li>
+<li><span class="num">8</span><span>El árbol genealógico del flamenco</span><span class="tema">Polígonos y giros</span></li>
+<li><span class="num">9</span><span>El canon de Bach del derecho y del revés</span><span class="tema">Simetrías</span></li>
+</ol></section>
+<section class="bloque"><h2>Datos y azar</h2><ol>
+<li><span class="num">10</span><span>Stradivarius a ciegas: ¿suenan mejor?</span><span class="tema">Estadística</span></li>
+<li><span class="num">11</span><span>¿Mozart te hace más listo?</span><span class="tema">Correlación</span></li>
+<li><span class="num">12</span><span>El vals que se compone con dados</span><span class="tema">Probabilidad</span></li>
+<li><span class="num">13</span><span>Spotify: el azar que no parecía azar</span><span class="tema">Probabilidad</span></li>
+<li><span class="num">14</span><span>Tu propio expediente, contado y tocado</span><span class="tema">Cierre</span></li>
+</ol></section>
+</div>
+</main>
+<footer><div class="ancho">Lecturas de Matemáticas A, 4.º de ESO. Esta web no recoge ningún dato.</div></footer>
+<script src="js/musica.js"></script>
+<script>
+const LECTURAS = [["Todas las melodías caben en un disco duro", "lecturas/01-melodias.html"], ["Pitágoras y los martillos: una leyenda falsa", ""], ["Tu piano está desafinado a propósito", ""], ["¿Cuánto gana un músico por reproducción?", ""], ["El concierto que dura 639 años", ""], ["El acorde misterioso de los Beatles", ""], ["Decibelios: ¿a qué volumen te quedas sordo?", ""], ["El árbol genealógico del flamenco", ""], ["El canon de Bach del derecho y del revés", ""], ["Stradivarius a ciegas: ¿suenan mejor?", ""], ["¿Mozart te hace más listo?", ""], ["El vals que se compone con dados", ""], ["Spotify: el azar que no parecía azar", ""], ["Tu propio expediente, contado y tocado", ""]];
+const GRADOS = [0, 2, 4, 2, 4, 5, 7, 5, 4, 2, 3, 1, 2, 0];
+const svg = document.getElementById("indice");
+dibujarPentagrama(svg, 720);
+LECTURAS.forEach(([titulo, enlace], i) => {
+  const x = 76 + i * 47.5;
+  const padre = enlace ? crear("a", { href: enlace, "aria-label": titulo }, svg) : svg;
+  const g = crear("g", { class: "nota " + (enlace ? "lista" : "hueca") }, padre);
+  crear("title", {}, g).textContent = titulo;
+  crear("rect", { class: "zona", x: x - 23, y: 12, width: 46, height: 108 }, g);
+  dibujarNota(g, x, GRADOS[i]);
+  if (!enlace) g.addEventListener("pointerdown", () => {
+    tocarGrado(GRADOS[i]);
+    g.classList.add("suena");
+    setTimeout(() => g.classList.remove("suena"), 350);
+  });
+});
+</script>
+</body>
+</html>
