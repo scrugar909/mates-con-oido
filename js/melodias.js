@@ -71,4 +71,14 @@
     tocarGrado(melodia[i]);
   };
   pintar();
+
+  // Ejemplo pequeno: nueve melodias de dos sonidos.
+  document.querySelectorAll(".mini button").forEach((b) => {
+    b.onclick = () => {
+      parar();
+      b.dataset.notas.split(",").forEach((g, i) => tocarGrado(Number(g), i * 0.4));
+      document.querySelectorAll(".suena-mini").forEach((e) => e.classList.remove("suena-mini"));
+      b.classList.add("suena-mini");
+    };
+  });
 })();

@@ -6,7 +6,7 @@ Expedientes musicales: lecturas breves de matemáticas y música para Matemátic
 - `lecturas/`: una página por lectura.
 - `js/musica.js`: sonido y pentagrama, compartidos por todas las lecturas.
 - `css/estilo.css`: diseño de toda la web.
-- `js/letra.js`: botones para cambiar el tamaño de letra.
+- `js/letra.js`: botones para cambiar el tamaño del texto de la lectura.
 - `fuentes/`: tipografías con licencia abierta, incluidas aquí para no depender de otros servidores.
 
 La web es estática y no recoge datos de quien la visita.

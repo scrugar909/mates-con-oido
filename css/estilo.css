@@ -5,8 +5,8 @@
 @font-face{font-family:"Noto Music";src:url(../fuentes/noto-music-music-400-normal.woff2) format("woff2");font-display:swap}
 :root{--papel:#fff;--tinta:#2a1a4a;--fieltro:#0c6a55;--laton:#f4b92f;--lila:#efebf8;--suave:#5f5478}
 *{box-sizing:border-box}
-/* --escala la cambian los botones A- y A+. En pantallas grandes todo crece solo. */
-html{font-size:calc(clamp(16px,1.05vw,26px)*var(--escala,1))}
+/* En pantallas grandes todo crece solo. */
+html{font-size:clamp(16px,1.05vw,26px)}
 body{margin:0;background:#e6e0f5 url(fondo.svg) center top/75rem auto fixed;overflow-wrap:break-word;color:var(--tinta);font:1.1875rem/1.6 "Atkinson",Verdana,sans-serif}
 a{color:var(--fieltro);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--laton);outline-offset:3px}
@@ -53,7 +53,7 @@ p{margin:0 0 1.1em}
 .momento>.texto{background:var(--papel);padding-block:2.5rem}
 .momento h2{margin-bottom:1.2rem}
 .antes>.texto{background:#fdeebf}
-.relato{font-size:1.65rem;line-height:1.6}
+.relato{font-size:calc(1.65rem*var(--texto,1));line-height:1.6}
 .relato p{margin-bottom:1.15em}
 .momento h3{margin:2.2rem 0 .8rem;font-size:1.6rem}
 .preguntas{padding-left:1.8rem;margin:0;font-size:1.35rem;line-height:1.5}
@@ -63,7 +63,7 @@ p{margin:0 0 1.1em}
 .preguntas li::marker{font-family:"Young Serif",Georgia,serif;color:var(--fieltro)}
 details{margin-top:.4rem}
 summary{cursor:pointer;color:var(--fieltro);font-weight:700;width:fit-content}
-details p{margin:.4rem 0 0;padding-left:1rem;border-left:4px solid var(--laton)}
+details p{margin:.5rem 0 .4rem;padding-left:1rem;border-left:4px solid var(--laton)}
 .taller{margin-bottom:2rem}
 .taller>.ancho{background:var(--tinta);color:var(--papel);padding-block:2.5rem}
 .ficha{color:var(--tinta)}
@@ -76,18 +76,19 @@ button.principal{background:var(--laton);border-color:var(--laton)}
 .puesto strong{display:block;font:400 clamp(1.7rem,5vw,2.9rem)/1.2 "Young Serif",Georgia,serif;font-variant-numeric:tabular-nums}
 
 footer{background:var(--papel);padding-block:1.5rem 5rem;font-size:1rem;color:var(--suave)}
-@media(max-width:46rem){.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:1.25rem}}
-.relato h3{margin:2.4rem 0 .7rem;color:var(--fieltro)}
+@media(max-width:46rem){.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:calc(1.25rem*var(--texto,1))}.mini span{display:block}.mini button{font-size:1.1rem;padding:.4rem .6rem}}
+.relato h3{font-size:1.05em;margin:1.5em 0 .4em;color:var(--fieltro)}
 .relato h3:first-child{margin-top:0}
-.explica{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem 4rem;margin-top:1.2rem;font-size:1.35rem;line-height:1.5;align-items:start}
-.explica table{border-collapse:collapse;width:100%}
-.explica caption{text-align:left;font-weight:700;padding-bottom:.3rem}
-.explica th{width:2.5rem;text-align:left;font:400 1.35rem "Young Serif",Georgia,serif;color:var(--laton)}
-.explica b{color:var(--laton)}
-.explica .salto td{color:#c9bde8;font-size:1.1rem}
-.taller h3{margin:1.5rem 0 .6rem;font-size:1.6rem}
-.pasos{margin:0;padding-left:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem 3.5rem;font-size:1.25rem;line-height:1.45}
-.pasos li::marker{font-family:"Young Serif",Georgia,serif;color:var(--laton)}
+.idea{font-size:1.35rem;line-height:1.5;max-width:66rem;margin:.6rem 0 0}
+.mini{list-style:none;margin:1.2rem 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,13rem));gap:.6rem}
+.mini button{width:100%;border-color:var(--papel);text-align:left;font-size:1.25rem;padding:.5rem .8rem}
+.mini span{display:inline-block;min-width:1.6rem;font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--fieltro)}
+.mini button.suena-mini{background:var(--laton)}
+.taller summary{color:var(--laton)}
+.taller .preguntas li::marker{color:var(--laton)}
+sup{line-height:0;white-space:nowrap}
+.f{white-space:nowrap}
+.taller h3{margin:2.4rem 0 .4rem;font-size:1.6rem}
 .marcador{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:end;margin-top:1rem}
 .marcador .puesto{margin:0}
 .penta .cambia ellipse{fill:var(--laton)}
@@ -96,12 +97,12 @@ footer{background:var(--papel);padding-block:1.5rem 5rem;font-size:1rem;color:va
 .fuentes h3{margin-top:0}
 .fuentes a{font-weight:700;font-size:1.15rem}
 .enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 3rem}
-/* tamano de letra: en px, para que los botones no crezcan con el texto */
-.letra{position:fixed;bottom:14px;right:14px;z-index:5;display:flex;background:var(--papel);border:2px solid var(--tinta)}
-.letra button{border:0;width:56px;min-height:50px;padding:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1}
-.letra button+button{border-left:2px solid var(--tinta)}
-.letra .menos{font-size:17px}.letra .mas{font-size:26px}
+/* botones del texto de la lectura: en el margen derecho mientras se lee */
+.letra{position:fixed;bottom:24px;right:6px;z-index:5;background:var(--papel);border:2px solid var(--tinta);display:flex;flex-direction:column-reverse;visibility:hidden}
+.letra.visible{visibility:visible}
+.letra button{border:0;width:50px;height:52px;min-height:0;padding:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1}
+.letra .menos{font-size:17px;border-top:2px solid var(--tinta)}
+.letra .mas{font-size:25px}
 .letra button:disabled{color:#a79fba;cursor:default}
-@media(max-width:700px){.letra{position:absolute;top:12px;bottom:auto}}
-@media(max-width:46rem){.portada{padding-top:5rem}}
+@media(max-width:900px){.letra{position:static;visibility:visible;flex-direction:row;width:fit-content;margin-bottom:1rem}.letra .menos{border-top:0;border-right:2px solid var(--tinta)}}
 @media print{html{font-size:16px}body{background:none}.letra,.taller,.volver,details,footer{display:none}.relato,body{font-size:11pt;line-height:1.45}.momento,.cabecera{padding-block:.6rem}.antes>.texto{background:none}h1{font-size:24pt!important}h2{font-size:15pt}.texto{max-width:none}}
