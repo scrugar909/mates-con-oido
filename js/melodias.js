@@ -2,8 +2,7 @@
 (() => {
   const svg = document.getElementById("pentagrama");
   const ANCHO = 720, PASO = 52, INICIO = 92;
-  const ejemplo = [0, 1, 2, 4, 2, 1, 0, 2, 4, 7, 4, 0];
-  let melodia = ejemplo.slice(), relojes = [];
+  let melodia = Array(12).fill(0), relojes = [];
   dibujarPentagrama(svg, ANCHO);
 
   const grupos = melodia.map((_, i) => {
@@ -35,13 +34,14 @@
       g.setAttribute("aria-valuenow", grado + 1);
       g.setAttribute("aria-valuetext", NOTAS[grado]);
     });
-    // El algoritmo prueba las notas en orden, como un cuentakilometros de ocho cifras.
+    // El algoritmo prueba las notas en orden, como un contador en base 8.
     const puesto = melodia.reduce((n, g) => n * 8 + g, 0) + 1;
-    document.getElementById("puesto").textContent = puesto.toLocaleString("es-ES");
+    document.getElementById("puesto").textContent = puesto.toLocaleString("es-ES", { useGrouping: "always" });
+    document.getElementById("siguiente").disabled = melodia.every((g) => g === 7);
   }
   function parar() {
     relojes.forEach(clearTimeout); relojes = [];
-    grupos.forEach((g) => g.classList.remove("suena"));
+    grupos.forEach((g) => g.classList.remove("suena", "cambia"));
     if (audio) { audio.close(); audio = null; }
   }
   document.getElementById("escuchar").onclick = () => {
@@ -59,5 +59,16 @@
     document.getElementById("escuchar").click();
   };
   document.getElementById("inicio").onclick = () => { parar(); melodia = Array(12).fill(0); pintar(); };
+  // Pasa a la siguiente melodia: sube la ultima nota o, si ya esta arriba, "se lleva una".
+  document.getElementById("siguiente").onclick = () => {
+    parar();
+    let i = 11;
+    while (i >= 0 && melodia[i] === 7) melodia[i--] = 0;
+    if (i < 0) return;
+    melodia[i]++;
+    pintar();
+    for (let j = i; j < 12; j++) grupos[j].classList.add("cambia");
+    tocarGrado(melodia[i]);
+  };
   pintar();
 })();

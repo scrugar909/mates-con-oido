@@ -74,9 +74,28 @@ button{font:700 1.1rem "Atkinson",Verdana,sans-serif;min-height:3rem;padding:.5r
 button.principal{background:var(--laton);border-color:var(--laton)}
 .puesto{margin:1.5rem 0 0;font-size:1.2rem}
 .puesto strong{display:block;font:400 clamp(1.7rem,5vw,2.9rem)/1.2 "Young Serif",Georgia,serif;font-variant-numeric:tabular-nums}
-.fuentes{padding-block:0 2rem;font-size:1.05rem}
+
 footer{background:var(--papel);padding-block:1.5rem 5rem;font-size:1rem;color:var(--suave)}
 @media(max-width:46rem){.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:1.25rem}}
+.relato h3{margin:2.4rem 0 .7rem;color:var(--fieltro)}
+.relato h3:first-child{margin-top:0}
+.explica{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem 4rem;margin-top:1.2rem;font-size:1.35rem;line-height:1.5;align-items:start}
+.explica table{border-collapse:collapse;width:100%}
+.explica caption{text-align:left;font-weight:700;padding-bottom:.3rem}
+.explica th{width:2.5rem;text-align:left;font:400 1.35rem "Young Serif",Georgia,serif;color:var(--laton)}
+.explica b{color:var(--laton)}
+.explica .salto td{color:#c9bde8;font-size:1.1rem}
+.taller h3{margin:1.5rem 0 .6rem;font-size:1.6rem}
+.pasos{margin:0;padding-left:1.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem 3.5rem;font-size:1.25rem;line-height:1.45}
+.pasos li::marker{font-family:"Young Serif",Georgia,serif;color:var(--laton)}
+.marcador{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:end;margin-top:1rem}
+.marcador .puesto{margin:0}
+.penta .cambia ellipse{fill:var(--laton)}
+.fuentes ul{margin:0;padding:0;list-style:none}
+.fuentes li{margin-bottom:.9rem;line-height:1.4}
+.fuentes h3{margin-top:0}
+.fuentes a{font-weight:700;font-size:1.15rem}
+.enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 3rem}
 /* tamano de letra: en px, para que los botones no crezcan con el texto */
 .letra{position:fixed;bottom:14px;right:14px;z-index:5;display:flex;background:var(--papel);border:2px solid var(--tinta)}
 .letra button{border:0;width:56px;min-height:50px;padding:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1}
