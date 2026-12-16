@@ -3,6 +3,7 @@ const NOTAS = ["do", "re", "mi", "fa", "sol", "la", "si", "do agudo"];
 const SEMITONOS = [0, 2, 4, 5, 7, 9, 11, 12];
 const SVG = "http://www.w3.org/2000/svg";
 let audio = null;
+const callar = () => { if (audio) { audio.close(); audio = null; } };
 
 // Prepara el audio. Los navegadores exigen que haya antes un clic o una tecla.
 function prepararAudio() {
@@ -30,6 +31,22 @@ function tocarFrecuencia(hz, retardo = 0, duracion = 0.5) {
     o.connect(g).connect(salida);
     o.start(t);
     o.stop(t + duracion + 0.05);
+  });
+}
+// Sonido mantenido y parejo, para escuchar los batidos entre dos notas.
+function tocarSostenido(hz, retardo = 0, duracion = 4) {
+  const a = prepararAudio();
+  if (!a) return;
+  const t = a.currentTime + retardo + 0.02, salida = a.createGain();
+  salida.gain.setValueAtTime(0.0001, t);
+  salida.gain.exponentialRampToValueAtTime(0.12, t + 0.08);
+  salida.gain.setValueAtTime(0.12, t + duracion - 0.4);
+  salida.gain.exponentialRampToValueAtTime(0.0001, t + duracion);
+  salida.connect(a.destination);
+  [[1, 1], [2, 0.5], [3, 0.4], [4, 0.3], [5, 0.25]].forEach(([armonico, fuerza]) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = hz * armonico; g.gain.value = fuerza;
+    o.connect(g).connect(salida); o.start(t); o.stop(t + duracion + 0.05);
   });
 }
 // Grado 0 = do central (261,63 Hz); grado 7 = do agudo.

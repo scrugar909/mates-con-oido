@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mates con oído. Expedientes musicales</title>
 <meta name="description" content="Catorce lecturas breves para descubrir las matemáticas que hay dentro de la música. 4.º de ESO.">
-<link rel="stylesheet" href="css/estilo.css?v=6">
+<link rel="stylesheet" href="css/estilo.css?v=7">
 </head>
 <body>
 <main>
 <header class="ancho portada">
 <h1>Mates con oído</h1>
 <p class="entrada">Catorce historias reales de músicos, juicios, leyendas y máquinas. En todas hay un misterio que se resuelve con matemáticas.</p>
-<svg id="indice" class="penta" viewBox="0 0 720 124" role="img" aria-label="Pentagrama con catorce notas, una por lectura. La primera, en verde, ya se puede leer."></svg>
-<p>Cada nota es una lectura. Toca la verde para abrir la primera. Las demás, de momento, solo suenan.</p>
+<svg id="indice" class="penta" viewBox="0 0 720 124" role="group" aria-label="Pentagrama con catorce notas, una por lectura"></svg>
+<p>Cada nota es una lectura. Las verdes ya se pueden leer. Las demás, de momento, solo suenan.</p>
 </header>
 <div class="ancho programa">
 <section class="bloque"><h2>Números y cuentas</h2><ol>
@@ -38,26 +38,48 @@
 </ol></section>
 </div>
 </main>
-<footer><div class="ancho">Lecturas de Matemáticas A, 4.º de ESO. Esta web no recoge ningún dato.</div></footer>
-<script src="js/musica.js?v=6"></script>
+<footer><div class="ancho">Lecturas de Matemáticas A, 4.º de ESO. Esta web no recoge ningún dato. <a id="profe" hidden>Profesor</a></div></footer>
+<script src="js/config.js?v=7"></script>
+<script src="js/musica.js?v=7"></script>
 <script>
 const LECTURAS = [["Todas las melodías caben en un disco duro", "lecturas/01-melodias.html"], ["Pitágoras y los martillos: una leyenda falsa", ""], ["Tu piano está desafinado a propósito", ""], ["¿Cuánto gana un músico por reproducción?", ""], ["El concierto que dura 639 años", ""], ["El acorde misterioso de los Beatles", ""], ["Decibelios: ¿a qué volumen te quedas sordo?", ""], ["El árbol genealógico del flamenco", ""], ["El canon de Bach del derecho y del revés", ""], ["Stradivarius a ciegas: ¿suenan mejor?", ""], ["¿Mozart te hace más listo?", ""], ["El vals que se compone con dados", ""], ["Spotify: el azar que no parecía azar", ""], ["Tu propio expediente, contado y tocado", ""]];
 const GRADOS = [0, 2, 4, 2, 4, 5, 7, 5, 4, 2, 3, 1, 2, 0];
 const svg = document.getElementById("indice");
 dibujarPentagrama(svg, 720);
-LECTURAS.forEach(([titulo, enlace], i) => {
-  const x = 76 + i * 47.5;
-  const padre = enlace ? crear("a", { href: enlace, "aria-label": titulo }, svg) : svg;
-  const g = crear("g", { class: "nota " + (enlace ? "lista" : "hueca") }, padre);
+const filas = document.querySelectorAll(".programa li");
+const notas = LECTURAS.map(([titulo, enlace], i) => {
+  const x = 76 + i * 47.5, g = crear("g", { class: "nota hueca" }, svg);
   crear("title", {}, g).textContent = titulo;
   crear("rect", { class: "zona", x: x - 23, y: 12, width: 46, height: 108 }, g);
   dibujarNota(g, x, GRADOS[i]);
-  if (!enlace) g.addEventListener("pointerdown", () => {
+  g.addEventListener("click", () => {
+    if (LECTURAS[i][1]) return;
     tocarGrado(GRADOS[i]);
     g.classList.add("suena");
     setTimeout(() => g.classList.remove("suena"), 350);
   });
+  return g;
 });
+// Convierte en enlace la nota y la linea del programa de una lectura abierta.
+function abrir(i, enlace) {
+  LECTURAS[i][1] = enlace;
+  const a = crear("a", { href: enlace, "aria-label": LECTURAS[i][0] });
+  notas[i].replaceWith(a); a.appendChild(notas[i]);
+  notas[i].setAttribute("class", "nota lista");
+  const t = filas[i].children[1];
+  if (t.tagName !== "A") {
+    const b = document.createElement("a"); b.href = enlace; b.textContent = t.textContent; t.replaceWith(b);
+    filas[i].classList.add("lista");
+  }
+}
+LECTURAS.forEach(([, enlace], i) => { if (enlace) abrir(i, enlace); });
+if (MATES.datos) fetch(MATES.datos + "?accion=estado").then((r) => r.json())
+  .then((r) => r.abiertas.forEach((n) => { if (n > 1 && LECTURAS[n - 1]) abrir(n - 1, "lectura.html?n=" + n); })).catch(() => {});
+if (MATES.panel) {
+  const p = document.getElementById("profe");
+  p.href = "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(MATES.panel + "?panel=1");
+  p.hidden = false;
+}
 </script>
 </body>
 </html>

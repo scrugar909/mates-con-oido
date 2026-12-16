@@ -97,6 +97,15 @@ sup{line-height:0;white-space:nowrap}
 .fuentes h3{margin-top:0}
 .fuentes a{font-weight:700;font-size:1.15rem}
 .enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 3rem}
+.taller .hoja .penta.ajustada{min-width:0}
+.borrador{margin:0;padding:.6rem 1rem;background:var(--laton);font-weight:700;text-align:center}
+.mandos{display:grid;gap:1.2rem;color:var(--tinta)}
+.hoja label{display:block;color:var(--tinta);font-weight:700;font-size:1.25rem}
+.hoja output{font-weight:400;margin-left:.6rem}
+.hoja input[type=range]{display:block;width:100%;height:2.2rem;accent-color:var(--fieltro)}
+.artista+.artista{margin-top:1.2rem}
+.barra{display:block;height:1.2rem;background:var(--lila)}.barra i{display:block;height:100%}
+button:disabled{opacity:.45;cursor:default}
 /* botones del texto de la lectura: en el margen derecho mientras se lee */
 .letra{position:fixed;bottom:24px;right:6px;z-index:5;background:var(--papel);border:2px solid var(--tinta);display:flex;flex-direction:column-reverse;visibility:hidden}
 .letra.visible{visibility:visible}
