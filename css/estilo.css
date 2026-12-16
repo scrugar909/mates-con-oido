@@ -16,13 +16,13 @@ h2{font-size:clamp(1.7rem,3.4vw,2.2rem)}
 h3{font-size:1.35rem}
 p{margin:0 0 1.1em}
 .ancho,.texto{width:min(94vw,86rem);margin-inline:auto;padding-inline:clamp(1.1rem,3vw,3.5rem)}
-.entrada{font-size:1.35rem;line-height:1.45;max-width:52rem;margin-top:1.2rem}
+.entrada{font-size:1.35rem;line-height:1.45;margin-top:1.2rem}
 /* portada */
 .portada{padding-top:clamp(2.5rem,7vw,5rem)}
 .programa{background:var(--papel);padding-block:1rem 2rem;margin-block:2rem 3rem}
 .programa .bloque:first-child{border-top:0}
 .bloque{display:flex;flex-wrap:wrap;gap:1rem 3rem;padding-block:2rem;border-top:2px solid var(--tinta)}
-.bloque h2{flex:1 1 14rem}
+.bloque h2{flex:1 0 max-content}
 .bloque ol{flex:4 1 min(100%,30rem);min-width:0;list-style:none;margin:0;padding:0}
 .bloque li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.2rem .8rem;padding-block:.55rem;align-items:baseline;color:var(--suave)}
 .bloque li.lista{color:var(--tinta)}
@@ -79,7 +79,7 @@ footer{background:var(--papel);padding-block:1.5rem 5rem;font-size:1rem;color:va
 @media(max-width:46rem){.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:calc(1.25rem*var(--texto,1))}.mini span{display:block}.mini button{font-size:1.1rem;padding:.4rem .6rem}}
 .relato h3{font-size:1.05em;margin:1.5em 0 .4em;color:var(--fieltro)}
 .relato h3:first-child{margin-top:0}
-.idea{font-size:1.35rem;line-height:1.5;max-width:66rem;margin:.6rem 0 0}
+.idea{font-size:1.35rem;line-height:1.5;margin:.6rem 0 0}
 .mini{list-style:none;margin:1.2rem 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,13rem));gap:.6rem}
 .mini button{width:100%;border-color:var(--papel);text-align:left;font-size:1.25rem;padding:.5rem .8rem}
 .mini span{display:inline-block;min-width:1.6rem;font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--fieltro)}
@@ -134,3 +134,5 @@ button[aria-pressed=true]{background:var(--laton);border-color:var(--laton)}
 .pasos li{padding:.5rem .8rem;border:2px solid #8d78c9;font-size:1.15rem}
 .pasos li.ahora{background:var(--laton);border-color:var(--laton);color:var(--tinta);font-weight:700}
 @media print{.inicio{display:none}}
+p,li{text-wrap:pretty}
+@media(max-width:46rem){.f{white-space:normal}}
