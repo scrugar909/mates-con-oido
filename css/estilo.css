@@ -5,22 +5,25 @@
 @font-face{font-family:"Noto Music";src:url(../fuentes/noto-music-music-400-normal.woff2) format("woff2");font-display:swap}
 :root{--papel:#fff;--tinta:#2a1a4a;--fieltro:#0c6a55;--laton:#f4b92f;--lila:#efebf8;--suave:#5f5478}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papel);color:var(--tinta);font:1.1875rem/1.6 "Atkinson",Verdana,sans-serif}
+/* --escala la cambian los botones A- y A+. En pantallas grandes todo crece solo. */
+html{font-size:calc(clamp(16px,1.05vw,26px)*var(--escala,1))}
+body{margin:0;background:#e6e0f5 url(fondo.svg) center top/75rem auto fixed;overflow-wrap:break-word;color:var(--tinta);font:1.1875rem/1.6 "Atkinson",Verdana,sans-serif}
 a{color:var(--fieltro);text-underline-offset:.18em}
 :focus-visible{outline:3px solid var(--laton);outline-offset:3px}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.5rem,7vw,4.75rem)}
+h1{font-size:min(clamp(2.5rem,7vw,4.75rem),12vw)}
 h2{font-size:clamp(1.7rem,3.4vw,2.2rem)}
 h3{font-size:1.35rem}
 p{margin:0 0 1.1em}
-.ancho{max-width:68rem;margin-inline:auto;padding-inline:1.25rem}
-.texto{max-width:42rem;margin-inline:auto;padding-inline:1.25rem}
-.entrada{font-size:1.35rem;line-height:1.45;max-width:36rem;margin-top:1.2rem}
+.ancho,.texto{width:min(94vw,86rem);margin-inline:auto;padding-inline:clamp(1.1rem,3vw,3.5rem)}
+.entrada{font-size:1.35rem;line-height:1.45;max-width:52rem;margin-top:1.2rem}
 /* portada */
 .portada{padding-top:clamp(2.5rem,7vw,5rem)}
-.programa{padding-block:3rem 4rem}
-.bloque{display:grid;grid-template-columns:15rem 1fr;gap:1rem 3rem;padding-block:2rem;border-top:2px solid var(--tinta)}
-.bloque ol{list-style:none;margin:0;padding:0}
+.programa{background:var(--papel);padding-block:1rem 2rem;margin-block:2rem 3rem}
+.programa .bloque:first-child{border-top:0}
+.bloque{display:flex;flex-wrap:wrap;gap:1rem 3rem;padding-block:2rem;border-top:2px solid var(--tinta)}
+.bloque h2{flex:1 1 14rem}
+.bloque ol{flex:4 1 min(100%,30rem);min-width:0;list-style:none;margin:0;padding:0}
 .bloque li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.2rem .8rem;padding-block:.55rem;align-items:baseline;color:var(--suave)}
 .bloque li.lista{color:var(--tinta)}
 .bloque li a{font-weight:700;font-size:1.3rem;line-height:1.3}
@@ -44,29 +47,42 @@ p{margin:0 0 1.1em}
 /* lectura */
 .volver{display:inline-block;margin-top:1.5rem}
 .cabecera{padding-block:1.5rem 2.5rem}
-.cabecera h1{font-size:clamp(2.3rem,5.6vw,4rem)}
+.cabecera h1{font-size:min(clamp(2.3rem,5.6vw,4rem),12vw)}
 .ficha{color:var(--suave);margin-top:1rem}
-.momento{padding-block:2.5rem}
+.momento{padding-block:0;margin-bottom:2rem}
+.momento>.texto{background:var(--papel);padding-block:2.5rem}
 .momento h2{margin-bottom:1.2rem}
-.antes{background:var(--lila)}
-.relato{font-size:1.375rem;line-height:1.65}
+.antes>.texto{background:#fdeebf}
+.relato{font-size:1.65rem;line-height:1.6}
 .relato p{margin-bottom:1.15em}
-.momento h3{margin:2.2rem 0 .8rem}
-.preguntas{padding-left:1.8rem;margin:0}
+.momento h3{margin:2.2rem 0 .8rem;font-size:1.6rem}
+.preguntas{padding-left:1.8rem;margin:0;font-size:1.35rem;line-height:1.5}
+.preguntas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:.6rem 4.5rem}
+.preguntas.tres{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem 3.5rem}
 .preguntas li{margin-bottom:1.1rem;padding-left:.3rem}
 .preguntas li::marker{font-family:"Young Serif",Georgia,serif;color:var(--fieltro)}
 details{margin-top:.4rem}
 summary{cursor:pointer;color:var(--fieltro);font-weight:700;width:fit-content}
 details p{margin:.4rem 0 0;padding-left:1rem;border-left:4px solid var(--laton)}
-.taller{background:var(--lila);padding-block:2.5rem}
+.taller{margin-bottom:2rem}
+.taller>.ancho{background:var(--tinta);color:var(--papel);padding-block:2.5rem}
+.ficha{color:var(--tinta)}
 .taller .hoja{background:var(--papel);padding:1rem;margin-top:1.5rem;overflow-x:auto}
-.taller .hoja .penta{min-width:34rem}
+.taller .hoja .penta{min-width:34rem;max-height:70vh}
 .botones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
 button{font:700 1.1rem "Atkinson",Verdana,sans-serif;min-height:3rem;padding:.5rem 1.3rem;border:2px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer}
-button.principal{background:var(--tinta);color:var(--papel)}
+button.principal{background:var(--laton);border-color:var(--laton)}
 .puesto{margin:1.5rem 0 0;font-size:1.2rem}
 .puesto strong{display:block;font:400 clamp(1.7rem,5vw,2.9rem)/1.2 "Young Serif",Georgia,serif;font-variant-numeric:tabular-nums}
-.fuentes{padding-block:2rem 3rem;font-size:1rem;color:var(--suave)}
-footer{border-top:2px solid var(--tinta);padding-block:1.5rem 2.5rem;font-size:1rem;color:var(--suave)}
-@media(max-width:46rem){.bloque{grid-template-columns:1fr}.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:1.25rem}}
-@media print{.taller,.volver,details,footer{display:none}.relato,body{font-size:11pt;line-height:1.45}.momento,.cabecera{padding-block:.6rem}.antes{background:none}h1{font-size:24pt!important}h2{font-size:15pt}.texto{max-width:none}}
+.fuentes{padding-block:0 2rem;font-size:1.05rem}
+footer{background:var(--papel);padding-block:1.5rem 5rem;font-size:1rem;color:var(--suave)}
+@media(max-width:46rem){.bloque li{grid-template-columns:2rem 1fr}.bloque .tema{grid-column:2}.relato{font-size:1.25rem}}
+/* tamano de letra: en px, para que los botones no crezcan con el texto */
+.letra{position:fixed;bottom:14px;right:14px;z-index:5;display:flex;background:var(--papel);border:2px solid var(--tinta)}
+.letra button{border:0;width:56px;min-height:50px;padding:0;font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1}
+.letra button+button{border-left:2px solid var(--tinta)}
+.letra .menos{font-size:17px}.letra .mas{font-size:26px}
+.letra button:disabled{color:#a79fba;cursor:default}
+@media(max-width:700px){.letra{position:absolute;top:12px;bottom:auto}}
+@media(max-width:46rem){.portada{padding-top:5rem}}
+@media print{html{font-size:16px}body{background:none}.letra,.taller,.volver,details,footer{display:none}.relato,body{font-size:11pt;line-height:1.45}.momento,.cabecera{padding-block:.6rem}.antes>.texto{background:none}h1{font-size:24pt!important}h2{font-size:15pt}.texto{max-width:none}}
