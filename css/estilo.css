@@ -115,3 +115,22 @@ button:disabled{opacity:.45;cursor:default}
 .letra button:disabled{color:#a79fba;cursor:default}
 @media(max-width:900px){.letra{position:static;visibility:visible;flex-direction:row;width:fit-content;margin-bottom:1rem}.letra .menos{border-top:0;border-right:2px solid var(--tinta)}}
 @media print{html{font-size:16px}body{background:none}.letra,.taller,.volver,details,footer{display:none}.relato,body{font-size:11pt;line-height:1.45}.momento,.cabecera{padding-block:.6rem}.antes>.texto{background:none}h1{font-size:24pt!important}h2{font-size:15pt}.texto{max-width:none}}
+
+/* barra fija para volver a la portada */
+.inicio{position:sticky;top:0;z-index:6;background:var(--papel);border-bottom:2px solid var(--tinta)}
+.inicio a{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;font-weight:700;text-decoration:none;color:var(--tinta)}
+.inicio a:hover{text-decoration:underline}
+.inicio svg{width:1.4rem;height:1.4rem;fill:var(--fieltro)}
+.inicio~main .volver{display:none}
+/* cuentas a la vista dentro de las actividades */
+button[aria-pressed=true]{background:var(--laton);border-color:var(--laton)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.frac span+span{border-top:2px solid currentColor}
+.frac span{padding:0 .25em}
+.cuentas{background:var(--papel);color:var(--tinta);padding:1rem 1.4rem;margin-top:1rem;font-size:1.5rem;line-height:1.6}
+.cuentas p{margin:.3rem 0}
+.cuentas b{color:var(--fieltro);font-size:1.15em}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:0;margin:.4rem 0 0}
+.pasos li{padding:.5rem .8rem;border:2px solid #8d78c9;font-size:1.15rem}
+.pasos li.ahora{background:var(--laton);border-color:var(--laton);color:var(--tinta);font-weight:700}
+@media print{.inicio{display:none}}

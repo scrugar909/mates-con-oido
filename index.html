@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mates con oído. Expedientes musicales</title>
 <meta name="description" content="Catorce lecturas breves para descubrir las matemáticas que hay dentro de la música. 4.º de ESO.">
-<link rel="stylesheet" href="css/estilo.css?v=8">
+<link rel="stylesheet" href="css/estilo.css?v=9">
 </head>
 <body>
 <main>
@@ -39,8 +39,8 @@
 </div>
 </main>
 <footer><div class="ancho">Lecturas de Matemáticas A, 4.º de ESO. Esta web no recoge ningún dato. <a id="profe" hidden>Profesor</a></div></footer>
-<script src="js/config.js?v=8"></script>
-<script src="js/musica.js?v=8"></script>
+<script src="js/config.js?v=9"></script>
+<script src="js/musica.js?v=9"></script>
 <script>
 const LECTURAS = [["Todas las melodías caben en un disco duro", "lecturas/01-melodias.html"], ["Pitágoras y los martillos: una leyenda falsa", ""], ["Tu piano está desafinado a propósito", ""], ["¿Cuánto gana un músico por reproducción?", ""], ["El concierto que dura 639 años", ""], ["El acorde misterioso de los Beatles", ""], ["Decibelios: ¿a qué volumen te quedas sordo?", ""], ["El árbol genealógico del flamenco", ""], ["El canon de Bach del derecho y del revés", ""], ["Stradivarius a ciegas: ¿suenan mejor?", ""], ["¿Mozart te hace más listo?", ""], ["El vals que se compone con dados", ""], ["Spotify: el azar que no parecía azar", ""], ["Tu propio expediente, contado y tocado", ""]];
 const GRADOS = [0, 2, 4, 2, 4, 5, 7, 5, 4, 2, 3, 1, 2, 0];
@@ -72,9 +72,19 @@ function abrir(i, enlace) {
     filas[i].classList.add("lista");
   }
 }
+function cerrar(i) {
+  LECTURAS[i][1] = "";
+  notas[i].setAttribute("class", "nota hueca");
+  if (notas[i].parentNode.tagName === "a") notas[i].parentNode.replaceWith(notas[i]);
+  const t = document.createElement("span"); t.textContent = LECTURAS[i][0];
+  filas[i].children[1].replaceWith(t); filas[i].classList.remove("lista");
+}
 LECTURAS.forEach(([, enlace], i) => { if (enlace) abrir(i, enlace); });
 if (MATES.datos) fetch(MATES.datos + "?accion=estado").then((r) => r.json())
-  .then((r) => r.abiertas.forEach((n) => { if (n > 1 && LECTURAS[n - 1]) abrir(n - 1, "lectura.html?n=" + n); })).catch(() => {});
+  .then((r) => {
+    if (r.primera === false) cerrar(0);
+    r.abiertas.forEach((n) => { if (n > 1 && LECTURAS[n - 1]) abrir(n - 1, "lectura.html?n=" + n); });
+  }).catch(() => {});
 if (MATES.panel) {
   const p = document.getElementById("profe");
   p.href = "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(MATES.panel + "?panel=1");
